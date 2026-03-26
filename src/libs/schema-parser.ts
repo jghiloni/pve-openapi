@@ -202,13 +202,13 @@ export const convertPVETypeToElysiaType = (param: PVEParameter): any => {
 // Convert PVE path to Elysia path format
 export const convertPVEPath = (pvePath: string): string => {
   // Remove leading slash if exists, we'll add it in the prefix
-  return pvePath.replace(/\{(\w+)\}/g, ":$1");
+  return pvePath.replace(/\{([\w_-]+)}/g, ":$1");
 };
 
 // Extract path parameter names from a path string
 export const extractPathParams = (path: string): Set<string> => {
   const params = new Set<string>();
-  const matches = path.match(/\{(\w+)\}/g);
+  const matches = path.match(/\{([\w_-])+}/g);
   if (matches) {
     matches.forEach((match) => {
       const paramName = match.replace(/\{|\}/g, "");
